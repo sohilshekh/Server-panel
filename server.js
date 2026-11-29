@@ -33,7 +33,8 @@ app.post('/server', async (req, res) => {
     const k = (await ref.once('value')).val();
     const now = Math.floor(Date.now() / 1000);
 
-    if (!k || typeof k !== 'object' || k.enabled !== true) return fail(res, 'Invalid key');
+    if (!k || typeof k !== 'object' || k.enabled !== true)
+  return fail(res, 'DBG k=' + typeof k + ' en=' + (k && k.enabled) + ' key=' + safe(user_key));
     if (k.game && k.game !== game) return fail(res, 'Invalid key');
 
     let exp = Number(k.expires);
