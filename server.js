@@ -29,13 +29,17 @@ app.post('/server', async (req, res) => {
     const { game, user_key, serial } = req.body;
     if (!game || !user_key || !serial) return fail(res, 'Invalid request');
 
-    const ref = db.ref('keys/' + safe(user_key));
+    const ref = db.ref(safe(user_key));
     const k = (await ref.once('value')).val();
     const now = Math.floor(Date.now() / 1000);
 
-    if (!k || k.game !== game) return fail(res, 'Invalid key');
-    if (!(k.expires > now)) return fail(res, 'Expired');
+    if (!k || typeof k !== 'object' || k.enabled !== true) return fail(res, 'Invalid key');
+    if (k.game && k.game !== game) return fail(res, 'Invalid key');
 
+    let exp = Number(k.expires);
+    if (exp > 1e11) exp = Math.floor(exp / 1000); // ms ko seconds me badlo
+    if (!(exp > now)) return fail(res, 'Expired');
+    
     const serials = k.serials || {};
     const s = safe(serial);
     if (!serials[s]) {
