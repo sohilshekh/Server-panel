@@ -7,7 +7,7 @@ const admin = require('firebase-admin');
 //   SERVICE_ACCOUNT = Firebase service account JSON ka poora content
 admin.initializeApp({
   credential: admin.credential.cert(JSON.parse(process.env.SERVICE_ACCOUNT)),
-  databaseURL: 'https://sohilshekh77-e7d12-default-rtdb.firebaseio.com/' // yahan apna URL daalo
+  databaseURL: 'https://sohilshekh77-e7d12-default-rtdb.firebaseio.com/key' // yahan apna URL daalo
 });
 const db = admin.database();
 
