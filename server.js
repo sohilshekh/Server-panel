@@ -29,7 +29,7 @@ app.post('/server', async (req, res) => {
     const { game, user_key, serial } = req.body;
     if (!game || !user_key || !serial) return fail(res, 'Invalid request');
 
-    const ref = db.ref(safe(user_key));
+    const ref = db.ref('keys/' + safe(user_key));
     const k = (await ref.once('value')).val();
     const now = Math.floor(Date.now() / 1000);
 
